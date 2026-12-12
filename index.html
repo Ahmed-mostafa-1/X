@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أول شهر</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a1020;--soft:#7a4a52;--acc:#b76e79;--bur:#6b1230;--paper:#fbf4e8;--rg:linear-gradient(135deg,#f6d1c1,#c98b7a 45%,#9a5a54 70%,#efc2b0)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:'Amiri',serif;color:var(--ink);user-select:none;touch-action:manipulation;transition:background 2s,color 1.5s}
+body{background:#2a0a14}
+body.c0{background:radial-gradient(ellipse at 50% 30%,#5a1226,#220610 75%);--ink:#f7e8dc;--soft:#e3c3b8}
+body.c1{background:radial-gradient(ellipse at 50% 20%,#fbf4e8,#ecdcc6 85%);--ink:#4a1020;--soft:#7a4a52}
+body.c2{background:radial-gradient(ellipse at 50% 20%,#4a1022,#1c040c 80%);--ink:#f8e9df;--soft:#e8c8bd}
+body.c3{background:radial-gradient(ellipse at 50% 15%,#f8e0d6,#e2a995 85%);--ink:#4a1020;--soft:#6a3a42}
+body.c4{background:radial-gradient(ellipse at 50% 20%,#f1e2c2,#d7bd8c 90%);--ink:#3d1a14;--soft:#6a4a34}
+body.c5{background:radial-gradient(ellipse at 50% 25%,#3a2450,#120a1e 85%);--ink:#efe3f2;--soft:#c9b4d2}
+body.c6{background:linear-gradient(180deg,#2a1230 0%,#7a3040 45%,#e08a50 100%);--ink:#fff1e2;--soft:#f6d9c0}
+body.c7{background:radial-gradient(ellipse at 50% 20%,#fdeee9,#f1c9c4 85%);--ink:#4a1020;--soft:#7a4a52}
+body.c8{background:radial-gradient(ellipse at 50% 25%,#fff6ea,#f0d3c4 70%,#d9a898);--ink:#4a1020;--soft:#7a4a52}
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+#stage{position:fixed;inset:0;z-index:5;transition:opacity .9s}
+.sc{position:absolute;inset:0;padding:calc(env(safe-area-inset-top,0px) + 56px) 16px calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column;align-items:center;color:var(--ink)}
+#hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:14px;right:14px;z-index:50;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#snd{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(183,110,121,.6);background:rgba(255,255,255,.35);color:#6b1230;font-size:.9rem;cursor:pointer;backdrop-filter:blur(4px)}
+#chp{display:flex;gap:5px;direction:rtl}#chp i{width:18px;height:4px;border-radius:2px;background:rgba(183,110,121,.3);transition:.5s}#chp i.d{background:#b76e79}
+#hint{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);text-align:center;font-family:'Reem Kufi',sans-serif;font-size:.8rem;letter-spacing:1.5px;color:var(--soft);z-index:45;opacity:0;transition:opacity .6s;pointer-events:none}
+#hint.on{opacity:.95;animation:pu 2.4s infinite}@keyframes pu{50%{opacity:.35}}
+.btn{font-family:'Reem Kufi',sans-serif;font-size:1.05rem;border:1.5px solid #b76e79;background:linear-gradient(135deg,rgba(246,209,193,.9),rgba(201,139,122,.75));color:#4a1020;border-radius:40px;padding:12px 30px;cursor:pointer;letter-spacing:1px;box-shadow:0 8px 24px rgba(107,18,48,.3);opacity:0;pointer-events:none;transition:opacity 1s;font-weight:700}
+.btn.on{opacity:1;pointer-events:auto}
+.ft{height:60px;display:flex;align-items:center;justify-content:center;flex:none;width:100%}
+.rg{background:var(--rg);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* title card */
+.tc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;opacity:0;transition:opacity 1.6s}
+.tc.on{opacity:1}
+.tc .num{font-family:'Reem Kufi',sans-serif;letter-spacing:6px;font-size:.95rem;color:var(--acc)}
+.tc .ct{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:2.3rem;line-height:1.6;margin:14px 0 6px;color:var(--ink)}
+.tc .sub{font-size:1.2rem;color:var(--soft);font-style:italic}
+.tc .orn{font-size:1.6rem;color:var(--acc);margin-top:16px}
+/* reader */
+.rd{width:100%;max-width:400px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:6px 4px 14px;scroll-behavior:smooth}
+.rd::-webkit-scrollbar{display:none}
+.rd p{margin:0 0 16px;font-size:1.22rem;line-height:2.1}
+.rd p.hw{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:1.34rem;color:var(--bur)}
+.wd{display:inline-block;opacity:0;filter:blur(5px);transform:translateY(5px);transition:opacity .8s,filter .8s,transform .8s;white-space:pre}.wd.on{opacity:1;filter:none;transform:none}
+.paper{background:linear-gradient(160deg,#fffaf0,#f6ead6);border-radius:4px;box-shadow:0 18px 40px rgba(107,18,48,.28);padding:22px 20px;color:#4a1020;position:relative}
+.paper .rd p{color:#4a1020}
+.paper .rd p.hw{color:#6b1230}
+/* ch0 book */
+#book{width:min(76vw,290px);height:min(60vh,430px);background:linear-gradient(135deg,#7a1632,#4a0c20);border-radius:6px 16px 16px 6px;box-shadow:0 24px 60px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.35),inset 8px 0 14px rgba(255,255,255,.06);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 20px;cursor:pointer;opacity:0;transform:translateY(30px) rotateY(10deg);transition:opacity 1.8s,transform 2s}
+#book.on{opacity:1;transform:none}
+#book::before{content:'';position:absolute;inset:12px;border:1.5px solid rgba(239,194,176,.6);border-radius:4px}
+#book::after{content:'';position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.4),transparent)}
+#book .k{font-family:'Reem Kufi',sans-serif;letter-spacing:4px;font-size:.78rem;color:#efc2b0}
+#book h1{font-family:'Aref Ruqaa',serif;font-size:3rem;margin:10px 0 4px;font-weight:700;line-height:1.4}
+#book .dt{font-family:'Reem Kufi',sans-serif;letter-spacing:2px;font-size:.85rem;color:#efc2b0;margin-top:6px}
+#book .sb{font-size:1.15rem;color:#f7e8dc;margin-top:16px;line-height:1.9}
+#book .hr{width:60%;height:1.5px;background:var(--rg);margin:12px auto;opacity:.8}
+/* envelope generic */
+.env1{position:relative;width:min(72vw,270px);height:min(48vw,180px);margin:30px auto;cursor:pointer;animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-7px)}}
+.env1 .b{position:absolute;inset:0;background:linear-gradient(160deg,#f9e4d6,#e6b9a6);border-radius:4px;box-shadow:0 16px 36px rgba(107,18,48,.35)}
+.env1 .f{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;transition:transform 1s;z-index:3}
+.env1 .f::before{content:'';position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#d9a08c,#b76e79)}
+.env1.open .f{transform:rotateX(180deg)}
+.env1 .s{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d6455f,#8a1530);z-index:4;display:flex;align-items:center;justify-content:center;color:#ffd9d9;font-size:1.3rem;box-shadow:0 3px 10px rgba(0,0,0,.4);transition:opacity .5s}
+.env1.open .s{opacity:0}
+/* ch2 calendar */
+#cal{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;width:100%;max-width:380px;margin-top:6px;touch-action:none}
+#cal i{aspect-ratio:1;border-radius:50%;border:1.3px solid rgba(232,200,189,.5);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.62rem;color:rgba(232,200,189,.5);transition:all .4s}
+#cal i.on{background:radial-gradient(circle,#f6d1c1,#c98b7a);color:#4a1020;border-color:#f6d1c1;box-shadow:0 0 12px rgba(246,209,193,.7)}
+#cc{text-align:center;margin:14px 0 4px;min-height:92px}
+#cc .big{font-family:'Aref Ruqaa',serif;font-size:3.2rem;font-weight:700;line-height:1.2}
+#cc .dd{font-family:'Reem Kufi',sans-serif;letter-spacing:2px;font-size:.95rem;color:var(--soft)}
+#ring{width:110px;height:110px;margin:6px auto 0;border-radius:50%;position:relative;cursor:pointer;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:2.3rem;background:conic-gradient(#f6d1c1 var(--p,0%),rgba(232,200,189,.18) 0);-webkit-mask:none}
+#ring::before{content:'';position:absolute;inset:6px;border-radius:50%;background:#2a0a14}
+#ring span{position:relative;z-index:2}
+/* ch3 tabs */
+.tabs{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px;margin-top:6px;flex:1;min-height:0;justify-content:center}
+.tab{padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,rgba(255,250,240,.9),rgba(251,226,214,.85));border:1.5px solid rgba(183,110,121,.6);box-shadow:0 8px 22px rgba(107,18,48,.2);display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .3s,opacity .5s;color:#4a1020}
+.tab:active{transform:scale(.98)}
+.tab .ic{font-size:1.9rem;width:44px;text-align:center}
+.tab b{font-family:'Aref Ruqaa',serif;font-size:1.5rem;display:block}
+.tab small{font-size:.95rem;color:#8a5a62}
+.tab.done{opacity:.75;background:linear-gradient(135deg,#f6d1c1,#e3a893)}
+.tab.done .ic::after{content:'✓';font-size:.9rem;color:#6b1230;display:block}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(40,8,18,.55);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .6s}
+#sheet.on{opacity:1;pointer-events:auto}
+#sheet .pg{width:100%;max-width:400px;max-height:80vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#fffaf0,#f6e6d0);border-radius:6px;padding:24px 22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.6);color:#4a1020;transform:translateY(30px) scale(.96);transition:transform .8s cubic-bezier(.2,1,.3,1);border:1.5px solid #d9a08c}
+#sheet.on .pg{transform:none}
+#sheet h3{font-family:'Aref Ruqaa',serif;font-size:1.8rem;margin:0 0 8px;text-align:center;color:#8a1530}
+#sheet .rd{flex:1;min-height:0}
+#sheet .rd p{color:#4a1020}
+#sheet .cl{text-align:center;margin-top:8px}
+/* ch4 vows */
+.vows{width:100%;max-width:390px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:12px;padding:4px 2px 8px}
+.vows::-webkit-scrollbar{display:none}
+.vw{position:relative;border:1.5px solid rgba(107,18,48,.45);background:linear-gradient(160deg,rgba(255,248,230,.85),rgba(240,222,184,.85));border-radius:6px;padding:14px 16px;cursor:pointer;box-shadow:0 6px 16px rgba(90,50,20,.25);flex:none}
+.vw h4{margin:0;font-family:'Aref Ruqaa',serif;font-size:1.4rem;color:#6b1230;display:flex;justify-content:space-between;align-items:center}
+.vw h4 em{font-style:normal;font-family:'Reem Kufi',sans-serif;font-size:.74rem;color:#9a6a4a;letter-spacing:1px}
+.vw p{margin:0;font-size:1.15rem;line-height:2;max-height:0;overflow:hidden;opacity:0;transition:max-height 1.4s,opacity 1.4s,margin 1s;color:#3d1a14}
+.vw.on p{max-height:420px;opacity:1;margin-top:8px}
+.vw .wx{position:absolute;left:12px;bottom:10px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d6455f,#7a1228);color:#ffd9d9;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 3px 8px rgba(0,0,0,.4);transform:scale(0) rotate(-40deg);transition:transform .7s cubic-bezier(.2,1.5,.3,1) .6s}
+.vw.on .wx{transform:none}
+/* ch5 orbs */
+#orbs{position:relative;width:100%;max-width:380px;height:150px;margin-top:4px;touch-action:none;cursor:pointer;flex:none}
+.orb{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;filter:blur(1px)}
+#oa{background:radial-gradient(circle,#ffd6b0,#e08a50 60%,transparent 72%);box-shadow:0 0 40px #e08a50}
+#ob{background:radial-gradient(circle,#ffd0e4,#d85c92 60%,transparent 72%);box-shadow:0 0 40px #d85c92}
+#thr{position:absolute;top:50%;height:2px;background:linear-gradient(90deg,#e08a50,#d85c92);box-shadow:0 0 12px #f0a0b0;opacity:0}
+#oh{position:absolute;left:50%;top:50%;font-size:4rem;transform:translate(-50%,-50%) scale(0);transition:transform 1.2s cubic-bezier(.2,1.4,.3,1);filter:drop-shadow(0 0 20px #ff7aa8)}
+#oh.on{transform:translate(-50%,-50%) scale(1)}
+#opr{position:absolute;left:50%;bottom:0;width:160px;height:3px;margin-left:-80px;background:rgba(255,255,255,.15)}#opr i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e08a50,#d85c92)}
+/* ch6 house */
+#house{width:min(78vw,300px);flex:none;margin-top:4px}
+#house .w{cursor:pointer;transition:fill .8s,filter .8s}
+#house .w.lit{fill:#ffd88a;filter:drop-shadow(0 0 10px #ffc060)}
+#house .w:not(.lit){fill:#3a2030;animation:wn 2.6s ease-in-out infinite}@keyframes wn{50%{fill:#6a4048}}
+#hp{width:100%;max-width:390px;flex:1;min-height:0;margin-top:10px}
+#hp .rd p{color:var(--ink)}
+.wl{font-family:'Reem Kufi',sans-serif;font-size:.78rem;letter-spacing:1px;text-align:center;color:var(--soft);margin-top:4px}
+/* ch7 envelopes */
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:380px;margin-top:8px}
+.em{aspect-ratio:1.35;position:relative;cursor:pointer;transition:transform .3s}
+.em:active{transform:scale(.95)}
+.em .b{position:absolute;inset:0;background:linear-gradient(160deg,#fbe8dc,#e7b9a6);border-radius:4px;box-shadow:0 8px 18px rgba(107,18,48,.25);border:1px solid rgba(183,110,121,.5)}
+.em .f{position:absolute;left:0;right:0;top:0;height:60%}
+.em .f::before{content:'';position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#d9a08c,#b76e79)}
+.em .n{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-family:'Aref Ruqaa',serif;font-weight:700;font-size:1.5rem;color:#6b1230;z-index:2;text-shadow:0 0 6px rgba(255,255,255,.6)}
+.em.done .b{background:linear-gradient(160deg,#fff7ee,#f6d6c8)}
+.em.done .f::before{background:linear-gradient(180deg,#f0c8ba,#e0a090)}
+.em.done .n::after{content:'♥';position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:1.1rem;color:#c8344f}
+/* lock */
+#lock{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 30%,#5a1226,#1a040b 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity 1.4s,transform 1.4s;color:#f7e8dc}
+#lock.off{opacity:0;transform:scale(1.08);pointer-events:none}
+#lock .ic{font-size:2.4rem;margin-bottom:6px;filter:drop-shadow(0 0 14px rgba(239,194,176,.7))}
+#lock h2{font-family:'Aref Ruqaa',serif;font-size:2rem;margin:4px 0;font-weight:700}
+#lock p{margin:0 0 20px;font-size:1.1rem;opacity:.85}
+#pd{display:flex;gap:14px;margin-bottom:24px;direction:ltr}#pd i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(239,194,176,.8);transition:.25s}
+#pd i.f{background:#efc2b0;box-shadow:0 0 12px #efc2b0}#pd.bad i{border-color:#ff8fa3;background:#ff8fa3}#pd.bad{animation:sh .5s}
+@keyframes sh{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+#kp{display:grid;grid-template-columns:repeat(3,68px);gap:14px;direction:ltr}
+#kp button{height:68px;border-radius:50%;border:1px solid rgba(239,194,176,.5);background:rgba(239,194,176,.08);color:#fff3ea;font-family:'Reem Kufi',sans-serif;font-size:1.6rem;cursor:pointer}
+#kp button:active{background:rgba(239,194,176,.35)}#kp .z{grid-column:2}
+#msg{height:24px;margin-top:18px;font-size:1rem;color:#ffb0c0;opacity:0;transition:opacity .4s}#msg.on{opacity:1}
+.sig{font-family:'Aref Ruqaa',serif;font-size:2.2rem;text-align:center;opacity:0;transition:opacity 2s}
+</style>
+</head>
+<body class="c0">
+<div id="lock"><div class="ic">💌</div><h2>الرسالة مقفولة</h2><p>اكتبي الرقم السري علشان تفتحي أول شهر</p><div id="pd"><i></i><i></i><i></i><i></i></div><div id="kp"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="z" data-k="0">0</button><button data-k="x" style="font-size:1.2rem">⌫</button></div><div id="msg">الرقم مش صح… جرّبي تاني</div></div>
+<canvas id="bgc"></canvas>
+<div id="stage"></div>
+<div id="sheet"><div class="pg"><h3 id="sh3"></h3><div class="rd" id="shrd"></div><div class="cl"><button class="btn on" id="shcl">طيّ الصفحة ♡</button></div></div></div>
+<div id="hud"><button id="snd">🔊</button><div id="chp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="hint"></div>
+<script>
+const NAME='قلب البيبي';
+const $=s=>document.querySelector(s);
+(function(){let v='';const OK='2410',dots=[...document.querySelectorAll('#pd i')],pd=$('#pd'),msg=$('#msg'),lk=$('#lock');
+ const draw=()=>dots.forEach((d,i)=>d.classList.toggle('f',i<v.length));
+ function press(k){if(lk.classList.contains('off'))return;msg.classList.remove('on');pd.classList.remove('bad');
+  if(k==='x'){v=v.slice(0,-1);draw();return}if(v.length>=4)return;v+=k;draw();
+  if(v.length===4)setTimeout(()=>{if(v===OK){lk.classList.add('off');audioInit();if(AC&&AC.state==='suspended')AC.resume();setTimeout(()=>enter(0),700)}else{pd.classList.add('bad');msg.classList.add('on');setTimeout(()=>{v='';draw();pd.classList.remove('bad')},650)}},180)}
+ document.querySelectorAll('#kp button').forEach(b=>b.onclick=()=>press(b.dataset.k));
+ addEventListener('keydown',e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('x')});
+})();
+/* ===== audio: soft piano ===== */
+let AC=null,master,NB,muted=false,LV=.3,step=0;
+const CH=[[220,261.6,329.6,440],[174.6,220,261.6,349.2],[261.6,329.6,392,523.3],[196,246.9,293.7,392]];
+function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ master=AC.createGain();master.gain.value=.9;const cp=AC.createDynamicsCompressor();master.connect(cp);cp.connect(AC.destination);
+ NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;setInterval(tick,520)}
+function piano(f,vol=.05,dur=3.6){if(!AC||muted)return;const t=AC.currentTime;[[1,1],[2,.3],[3,.09]].forEach(([m,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=m===1?'triangle':'sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.012);g.gain.exponentialRampToValueAtTime(.0004,t+dur/m);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1)})}
+function pad(f,vol,dur,cut=900){if(!AC||muted)return;const t=AC.currentTime,g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+1.5);g.gain.linearRampToValueAtTime(0,t+dur);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=cut;lp.connect(g);g.connect(master);[-6,0,6].forEach(dt=>{const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+dur+.1)})}
+function noise(fr,q,type,vol,dur){if(!AC||muted)return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type=type;f.frequency.value=fr;f.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random(),dur+.02)}
+const flip=()=>noise(1400,.7,'bandpass',.22,.3),chime=()=>[784,988,1318].forEach((f,i)=>setTimeout(()=>piano(f,.05,2.4),i*130));
+function tick(){if(!AC||muted)return;const ch=CH[Math.floor(step/8)%4],k=step%8;
+ if(LV<.4){if(k%4===0)piano(ch[(k/4)%2?2:0]*(k===4?2:1),.034,4.5)}
+ else if(LV<.75){if(k%2===0)piano(ch[(k/2)%4]*(k>3?2:1),.042,3.6);if(k===0)piano(ch[0]/2,.05,5)}
+ else{const a=[0,1,2,3,2,1,2,3];piano(ch[a[k]]*(k>=4?2:1),.05,3);if(k===0){ch.slice(0,3).forEach(f=>pad(f,.025,4.4));pad(ch[0]/2,.05,4.4,380)}}
+ step++}
+$('#snd').onclick=()=>{muted=!muted;$('#snd').textContent=muted?'🔇':'🔊';if(master)master.gain.value=muted?0:.9};
+/* ===== bg particles ===== */
+const bc=$('#bgc'),bx=bc.getContext('2d');let W,H,PM='dust',PS=[];
+function rs(){W=bc.width=innerWidth;H=bc.height=innerHeight}rs();addEventListener('resize',rs);
+function mkP(){PS=[];const n=PM==='rain'?90:46;for(let i=0;i<n;i++)PS.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,vy:PM==='rain'?Math.random()*8+10:-(Math.random()*.4+.1),vx:(Math.random()-.5)*.4,a:Math.random()*6,k:Math.random()})}
+function setPM(m){PM=m;mkP()}mkP();
+(function f(t){bx.clearRect(0,0,W,H);const cls=document.body.className;const dark=/c0|c2|c5|c6/.test(cls);
+ PS.forEach(p=>{p.x+=p.vx+Math.sin(t/1500+p.a)*.2;p.y+=p.vy;if(PM==='rain'){if(p.y>H){p.y=-20;p.x=Math.random()*W}bx.strokeStyle='rgba(200,180,230,.28)';bx.beginPath();bx.moveTo(p.x,p.y);bx.lineTo(p.x-1.5,p.y+14);bx.stroke();return}
+  if(p.y<-10){p.y=H+10;p.x=Math.random()*W}if(p.y>H+10)p.y=-10;
+  if(PM==='hearts'){bx.fillStyle=`rgba(214,69,95,${.25+.2*p.k})`;bx.font=(10+p.r*5)+'px serif';bx.fillText('♥',p.x,p.y)}
+  else if(PM==='petals'){bx.fillStyle=`rgba(${dark?'246,209,193':'201,110,130'},${.4+.3*p.k})`;bx.save();bx.translate(p.x,p.y);bx.rotate(t/1000+p.a);bx.beginPath();bx.ellipse(0,0,p.r*2.4,p.r*1.2,0,0,7);bx.fill();bx.restore()}
+  else{bx.fillStyle=`rgba(${dark?'246,209,193':'183,110,121'},${.18+.25*Math.abs(Math.sin(t/900+p.a))})`;bx.beginPath();bx.arc(p.x,p.y,p.r,0,7);bx.fill()}});
+ requestAnimationFrame(f)})(0);
+/* ===== engine ===== */
+const stage=$('#stage'),hint=$('#hint');let tm=[],tapFn=null,SC=-1;
+const later=(f,ms)=>{const t=setTimeout(f,ms);tm.push(t);return t};
+const every=(f,ms)=>{const t=setInterval(f,ms);tm.push(t);return t};
+const clr=()=>{tm.forEach(t=>{clearTimeout(t);clearInterval(t)});tm=[];tapFn=null};
+function setHint(t){if(t){hint.textContent=t;hint.classList.add('on')}else hint.classList.remove('on')}
+function sc(html,id){const e=document.createElement('div');e.className='sc';if(id)e.id=id;e.innerHTML=html||'';stage.appendChild(e);return e}
+document.addEventListener('click',e=>{if(e.target.closest('button'))return;if(tapFn)tapFn(e)});
+const CHAP=[0,1,2,3,4,5,6,7,8];
+function enter(i){clr();stage.innerHTML='';stage.style.transition='none';stage.style.opacity=1;void stage.offsetWidth;stage.style.transition='';SC=i;document.body.className='c'+i;document.querySelectorAll('#chp i').forEach((d,k)=>d.classList.toggle('d',k<i));setHint();SCN[i]()}
+function nextScene(){clr();setHint();flip();stage.style.opacity=0;later(()=>enter(SC+1),950)}
+function btn(parent,label,fn,delay=300){const b=document.createElement('button');b.className='btn';b.textContent=label;b.onclick=fn;parent.appendChild(b);later(()=>b.classList.add('on'),delay);return b}
+const AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const ORD=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];
+function titleCard(n,t,s,cb){const c=sc(`<div class="tc"><div class="num">الفصل ${ORD[n]}</div><div class="ct">${t}</div><div class="sub">${s}</div><div class="orn">❦</div></div>`);const e=c.firstChild;setTimeout(()=>e.classList.add('on'),100);let used=false;const go=()=>{if(used)return;used=true;tapFn=null;c.remove();cb()};later(()=>{e.classList.remove('on')},4200);later(go,5600);tapFn=()=>{if(used)return;tapFn=null;clr();e.classList.remove('on');later(go,900)}}
+/* reader: paragraphs appear word by word, tap = next */
+function reader(box,paras,done,opt={}){let i=0,adv=null;
+ function next(){clr();if(i>=paras.length){setHint();return done&&done()}
+  const P=paras[i++],t=Array.isArray(P)?P[0]:P,cls=Array.isArray(P)?P[1]:'';const p=document.createElement('p');if(cls)p.className=cls;
+  p.innerHTML=t.split(' ').map(w=>`<span class="wd">${w} </span>`).join('');box.appendChild(p);
+  const sp=[...p.querySelectorAll('.wd')];sp.forEach((s,k)=>later(()=>s.classList.add('on'),120+k*105));
+  setTimeout(()=>box.scrollTo({top:box.scrollHeight,behavior:'smooth'}),60);
+  const iv=every(()=>box.scrollTo({top:box.scrollHeight,behavior:'smooth'}),700);
+  const full=200+sp.length*105+500;
+  tapFn=()=>{sp.forEach(s=>s.classList.add('on'));tapFn=go;setHint('اضغطي لتكملي')};
+  later(()=>{clearInterval(iv);setHint('اضغطي لتكملي');tapFn=go},full);
+  later(()=>{if(tapFn===go)go()},full+3600+t.length*40);
+  function go(){clr();setHint();if(i%2===0||opt.chime===false)flip();next()}}
+ next()}
+function sheet(title,text,cb){const sh=$('#sheet');$('#sh3').textContent=title;const rd=$('#shrd');rd.innerHTML='';sh.classList.add('on');flip();
+ const save=tm.slice();const p=document.createElement('p');const words=text.split(' ');p.innerHTML=words.map(w=>`<span class="wd">${w} </span>`).join('');rd.appendChild(p);
+ const sp=[...p.querySelectorAll('.wd')];sp.forEach((s,k)=>setTimeout(()=>s.classList.add('on'),500+k*110));
+ $('#shcl').onclick=()=>{sh.classList.remove('on');flip();cb&&cb()}}
+/* ===== scenes ===== */
+const SCN=[
+/* 0 cover */()=>{setPM('dust');LV=.3;
+ const s=sc(`<div id="book"><div class="k">OUR FIRST MONTH</div><h1 class="rg">أول شهر</h1><div class="hr"></div><div class="dt">١٣ نوفمبر — ١٣ ديسمبر</div><div class="sb">شهر من إني ليكي</div><div class="sb" style="font-size:1rem;opacity:.9;margin-top:6px">شهر واحد من الخطوبة… وبداية حكاية نفسي تكمل العمر كله.</div></div><div class="ft" id="ft"></div>`);
+ later(()=>$('#book').classList.add('on'),300);later(()=>{setHint('اضغطي على الكتاب علشان تفتحيه ☝');$('#book').onclick=()=>{setHint();chime();nextScene()}},3500)},
+/* 1 */()=>{setPM('dust');LV=.3;titleCard(1,'فاكرة إحساس أول يوم؟','فاكرة الإحساس ده؟',()=>{
+ const s=sc('<div class="env1" id="e1"><div class="b"></div><div class="f"></div><div class="s">♥</div></div><div class="paper" style="display:none" id="pp"><div class="rd" id="rb" style="max-height:100%"></div></div><div class="ft" id="ft"></div>');
+ setHint('إفتحي الجواب ☝');$('#e1').onclick=()=>{$('#e1').classList.add('open');piano(659.3,.06,3);setHint();later(()=>{$('#e1').style.display='none';const pp=$('#pp');pp.style.display='flex';pp.style.flexDirection='column';pp.style.flex='1';pp.style.maxWidth='400px';pp.style.width='100%';pp.style.minHeight='0';pp.style.marginBottom='6px';
+  reader($('#rb'),[[`يا ${NAME}…`,'hw'],'عارفة إن شهر واحد بس هو اللي عدى على خطوبتنا؟ شهر يمكن بالنسبة للدنيا وقت صغير جدًا، لكن بالنسبالي كان بداية مرحلة مختلفة في حياتي.','من يوم ما بقينا مخطوبين، بقى فيه معنى جديد لكلمة بكرة، وبقيت لما أفكر في المستقبل، ألاقي نفسي بتخيل تفاصيل كتير وإنتِ موجودة فيها.','بقيت مش بفكر في نفسي وبس، بقيت بفكر فينا، في أحلامنا، في الأيام اللي مستنيانا، وفي كل حاجة حلوة نفسي نعيشها سوا.','أنا مش عارف أوصفلك إحساس إن الإنسان يبقى عنده حد اختاره من قلبه، وحد نفسه يكمل معاه الطريق، بس اللي أعرفه إن اختيارك كان من أجمل الحاجات اللي حصلتلي.'],()=>btn($('#ft'),'الفصل الثاني ▶',nextScene,200))},1300)}})},
+/* 2 */()=>{setPM('dust');LV=.35;titleCard(2,'٣٠ يوم… ومليون إحساس','٣٠ يوم، ومشاعر أكبر من الوقت.',()=>{
+ const s=sc('<div id="cc"><div class="big rg" id="cb">٠</div><div class="dd" id="cd">اضغطي مطوّلًا وعدّي الأيام معايا</div></div><div id="cal"></div><div id="ring"><span>♥</span></div><div class="rd" id="rb" style="margin-top:12px;display:none"></div><div class="ft" id="ft"></div>');
+ const cal=$('#cal');for(let i=1;i<=30;i++){const d=document.createElement('i');d.textContent=ar(i);cal.appendChild(d)}
+ const dts=[...cal.children];const dateOf=n=>{const m=n<=18?'نوفمبر':'ديسمبر';const d=n<=18?12+n:n-18;return `${ar(d)} ${m}`};
+ let pr=0,down=false,cnt=0,fin=false;const ring=$('#ring');setHint('اضغطي مطوّلًا على القلب ☝');
+ ring.addEventListener('pointerdown',e=>{down=true;e.preventDefault()});addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);
+ every(()=>{if(fin)return;if(down)pr=Math.min(1,pr+.011);else pr=Math.max(pr-.003,cnt/30);const n=Math.floor(pr*30+.001);ring.style.setProperty('--p',(pr*100)+'%');
+  if(n>cnt){cnt=n;dts.forEach((d,i)=>d.classList.toggle('on',i<cnt));$('#cb').textContent=ar(cnt);$('#cd').textContent=dateOf(cnt);piano(CH[cnt%4][cnt%3]*2,.03,1.5)}
+  if(cnt>=30&&!fin){fin=true;setHint();$('#cb').textContent='٣٠ يوم';$('#cd').textContent='١٣ نوفمبر — ١٣ ديسمبر';chime();later(()=>{ring.style.display='none';$('#cal').style.display='none';$('#cc').style.minHeight='0';$('#cc').style.margin='0';const rb=$('#rb');rb.style.display='block';rb.style.flex='1';
+   reader(rb,['عارفة إيه أكتر حاجة حلوة في الشهر ده؟ إني مش محتاج مناسبة عشان أفتكر إنك غالية عندي.','أنا ممكن أكون في نص يوم عادي جدًا، وفجأة ألاقي نفسي بفكر فيكي، في كلامك، في ضحكتك، وفي تفاصيلك.','بحب إنك بقيتي جزء من يومي، وبحب إني أطمن عليكي وأعرف أخبارك، وبحب فكرة إن فيه إنسانة في الدنيا دي يهمني تكون بخير حتى وأنا مش معاها.',['ومهما كان الشهر ده قصير، فهو بالنسبالي بداية لحاجات كتير نفسي أعيشها معاكي.','hw']],()=>btn($('#ft'),'الفصل الثالث ▶',nextScene,200))},1800)}},40)})},
+/* 3 */()=>{setPM('petals');LV=.45;titleCard(3,'حاجات كتير بحبها فيكي','كل ضغطة تفتح اعتراف جديد',()=>{
+ const T=[['😊','ابتسامتك','اعتراف رقم ١','ابتسامتك… أول حاجة بتخلّيني أنسى تعب اليوم. مش لأنها حلوة وبس، لكن لأنها بتحسسني إن الدنيا لسه فيها حاجات بسيطة تقدر تصلّح القلب. وساعات بسأل نفسي: هو أنا اتعودت أستنى ضحكتك قبل ما أبدأ يومي؟ ولا هي اللي اتعودت تكون الحاجة اللي تطمّني؟ وعايزك تعرفي إني مش بحبها لما تضحكي بس… أنا بحبها كمان لما تبتسمي من غير ما تاخدي بالك.'],
+ ['💗','قلبك','اعتراف رقم ٢','قلبك أكتر حاجة فيكي بتشدني. طيبتك مش بتتصنّع، وحنيتك مش بتتحسب… بتدّي من غير ما تستني مقابل، وبتقلقي على اللي حواليكي أكتر ما بتقلقي على نفسك. وعشان كده نفسي أكون المكان اللي قلبك ده يرتاح فيه، مش المكان اللي بيتعب عشانه.'],
+ ['🌹','شخصيتك','اعتراف رقم ٣','بحب شخصيتك على بعضها… جدّيتك، وهزارك، وعنادك الحلو، وطريقتك لما بتبقي متأكدة من حاجة. إنتِ مش نسخة من حد، ومش محتاجة تبقي نسخة من حد. وأنا مش عايزك تتغيري عشاني… أنا عايز أعرفك أكتر بكل نسخك: اللي بتضحك، واللي بتتعب، واللي بتحلم.'],
+ ['✨','تفاصيلك الصغيرة','اعتراف رقم ٤','بحب التفاصيل الصغيرة اللي ممكن محدش ياخد باله منها… طريقة كلامك لما بتتحمسي، ونبرتك لما بتهدي، وإزاي بتفتكري حاجات الناس بتنساها. التفاصيل دي هي اللي بتحسسني إن اللي بيني وبينك مش حاجة عادية، وإن كل يوم فيه حاجة جديدة أتعلمها عنك.'],
+ ['🌙','أحلامك','اعتراف رقم ٥','وبحب أحلامك… حتى اللي لسه ما اتقالتش بصوت عالي. نفسي أكون أول واحد يصقّف لك لما تحققي أي حاجة منها، وآخر واحد يسيب إيدك لو الطريق طوّل. أحلامك بالنسبالي مش حاجة بعيدة عني… دي حاجات نفسي أشارك فيها، وأفرح بيها قبل ما تفرحي.']];
+ const s=sc('<div class="tabs" id="tb"></div><div class="ft" id="ft"></div>');let n=0;setHint('افتحي كل اعتراف ☝');
+ T.forEach(([ic,t,sub,tx])=>{const d=document.createElement('div');d.className='tab';d.innerHTML=`<div class="ic">${ic}</div><div><b>${t}</b><small>${sub} · المسي لتفتحي</small></div>`;let seen=false;d.onclick=()=>{piano(659.3,.05,2.5);sheet(t,tx,()=>{if(!seen){seen=true;d.classList.add('done');n++;if(n===5){setHint();btn($('#ft'),'الفصل الرابع ▶',nextScene,300)}}})};$('#tb').appendChild(d)})})},
+/* 4 */()=>{setPM('dust');LV=.5;titleCard(4,'وعودي ليكي','وعودي ليكي مش مجرد كلام.',()=>{
+ const s=sc('<div class="rd" id="rb" style="flex:none;max-height:36vh"></div><div class="vows" id="vs" style="display:none"></div><div class="ft" id="ft"></div>');
+ const V=[['وعد الأمان','أنا مش هقولك إني هقدر أخلي كل أيامك حلوة، لأن محدش يقدر يوعد بحاجة زي دي.','لكن أقدر أوعدك إني هحاول أكون الشخص اللي تلاقي معاه أمان وراحة.'],
+ ['وعد الاحترام','أوعدك إني أحترمك حتى وقت اختلافنا، وأسمعك حتى لو مش فاهم كل اللي جواكي من أول مرة.'],
+ ['وعد القلب','أوعدك إني مش هستهون بزعلِك، ومش هخلي الخلاف ينسينا إحنا بنحب بعض ليه.'],
+ ['وعد الدعم','أوعدك إني أفرح لنجاحك كأنه نجاحي، وأشجعك على أحلامك، ومش هطلب منك يومًا تتخلي عن نفسك عشان ترضيني.'],
+ ['وعد التعلّم','وأوعدك إني أفضل أتعلم إزاي أحبك بالطريقة اللي تستاهليها.']];
+ const vs=$('#vs');let n=0;
+ V.forEach(([t,...ps])=>{const d=document.createElement('div');d.className='vw';d.innerHTML=`<h4>${t}<em>المسي لتختمي</em></h4><p>${ps.join('<br><br>')}</p><div class="wx">♥</div>`;d.onclick=()=>{if(d.classList.contains('on'))return;d.classList.add('on');d.querySelector('em').textContent='اتختم ♥';flip();piano(523.3,.06,3);n++;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),400);if(n===5){setHint();later(()=>btn($('#ft'),'الفصل الخامس ▶',nextScene,300),2500)}};vs.appendChild(d)});
+ reader($('#rb'),[[`يا ${NAME}… في وعود مش بتتقال بصوت عالي، بتتقال بقلب مفتوح.`,'hw'],'افتحي كل وعد… واختميه بإيدك.'],()=>{$('#rb').style.display='none';vs.style.display='flex';setHint('اضغطي على كل وعد علشان تختميه ☝')},{chime:false})})},
+/* 5 */()=>{setPM('rain');LV=.35;titleCard(5,'حتى لما الدنيا تتعب','حتى في الأيام الصعبة.',()=>{
+ const s=sc('<div class="rd" id="rb" style="flex:1"></div><div id="orbs"><div id="thr"></div><div class="orb" id="oa"></div><div class="orb" id="ob"></div><div id="oh">💞</div></div><div class="ft" id="ft"></div>');
+ const oa=$('#oa'),ob=$('#ob'),thr=$('#thr');let p=0,down=false;const place=()=>{const w=$('#orbs').clientWidth;const d=(1-p)*w*.78;oa.style.left=(w/2-d/2-22)+'px';ob.style.left=(w/2+d/2-22)+'px';thr.style.left=(w/2-d/2)+'px';thr.style.width=d+'px';thr.style.opacity=p>.05&&p<.97?.9:0};place();
+ reader($('#rb'),[[`يا ${NAME}، أنا عارف إن الحياة مش كلها ورد وضحك وكلام حلو.`,'hw'],'هيكون فيه أيام نكون تعبانين، وأيام نختلف فيها، وأيام الظروف فيها متبقاش سهلة.','بس نفسي نفتكر دايمًا إننا في نفس الفريق، وإن المشكلة مش أنا ضدك أو إنتِ ضدي، إحنا الاتنين قدام المشكلة.'],()=>{setHint('اضغطي مطوّلًا… وقرّبي النورين من بعض ☝');const o=$('#orbs');o.addEventListener('pointerdown',e=>{down=true});addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);
+  every(()=>{if(down&&p<1){p=Math.min(1,p+.012);if(Math.random()<.2)piano(330+p*400,.03,2)}else if(p<1)p=Math.max(0,p-.006);place();
+   if(p>=1){clr();setHint();$('#oh').classList.add('on');chime();LV=.5;later(()=>{PM='dust';reader($('#rb'),['نفسي نعرف نتصالح، ونعتذر، ونفهم بعض، ومخليش أي خلاف يخلينا ننسى قيمة اللي بينا.',['أنا مش بدور على علاقة مفيهاش مشاكل، أنا نفسي في علاقة نعرف نتعامل فيها مع المشاكل من غير ما نخسر بعض.','hw']],()=>btn($('#ft'),'الفصل السادس ▶',nextScene,200))},1800)}},40)},{chime:false})})},
+/* 6 */()=>{setPM('petals');LV=.55;titleCard(6,'الحياة اللي بتخيلها معاكي','بتخيل أيام عادية… بس بيكي بتبقى مميزة',()=>{
+ const R=[['يوم عادي','بتخيل أيام عادية جدًا، بس بالنسبالي هتبقى مميزة عشان إنتِ فيها.'],['حكاوينا','بتخيل إننا نحكي لبعض عن يومنا، ونضحك على مواقف تافهة، ونعمل خطط ونغيرها، ونختلف على حاجات بسيطة ونرجع نضحك.'],['أحلامنا','بتخيل إن كل واحد فينا يكون عنده أحلامه وطموحاته، وفي نفس الوقت نكون سند لبعض.'],['بيتنا','نفسي نبني حياة نكون مرتاحين فيها، نعرف نكون على طبيعتنا، ونحس إن البيت مش مجرد مكان بنرجعله، لكن مكان بنرجع فيه لبعض.'],['خطوة خطوة','مش مستعجل على تفاصيل المستقبل، أنا بس متحمس لكل خطوة هتجمعنا فيه.']];
+ const wins=[[62,92],[118,92],[174,92],[84,150],[152,150]];
+ const s=sc(`<svg id="house" viewBox="0 0 240 200"><path d="M10 100 L120 18 L230 100 Z" fill="#5a1f3a" stroke="#efc2b0" stroke-width="2"/><rect x="26" y="100" width="188" height="92" fill="#3a1630" stroke="#efc2b0" stroke-width="2"/><rect x="108" y="150" width="24" height="42" rx="3" fill="#7a3040"/><rect x="170" y="38" width="16" height="34" fill="#4a1a34"/>${wins.map(([x,y],i)=>`<rect class="w" data-i="${i}" x="${x-14}" y="${y-18}" width="28" height="26" rx="3" stroke="#efc2b0" stroke-width="1.5"/>`).join('')}</svg><div class="wl" id="wl">المسي كل شباك مضوي علشان تشوفي اللي بتخيله</div><div id="hp"><div class="rd" id="rb"></div></div><div class="ft" id="ft"></div>`);
+ let n=0;const seen=new Set();setHint('المسي الشبابيك ☝');
+ document.querySelectorAll('#house .w').forEach(w=>w.addEventListener('click',e=>{e.stopPropagation();const i=+w.dataset.i;w.classList.add('lit');flip();piano(CH[i%4][i%3]*2,.05,3);$('#wl').textContent='شباك «'+R[i][0]+'»';const rb=$('#rb');rb.innerHTML='';const p=document.createElement('p');p.className='hw';p.style.fontWeight='400';p.innerHTML=R[i][1].split(' ').map(x=>`<span class="wd">${x} </span>`).join('');rb.appendChild(p);[...p.querySelectorAll('.wd')].forEach((x,k)=>setTimeout(()=>x.classList.add('on'),150+k*100));setHint();
+  if(!seen.has(i)){seen.add(i);if(seen.size===5)later(()=>btn($('#ft'),'الفصل السابع ▶',nextScene,2500),1000)}}))})},
+/* 7 */()=>{setPM('petals');LV=.5;titleCard(7,'١٢ حاجة نفسي تفتكريها','١٢ تذكير صغير — افتحي كل رسالة ♥',()=>{
+ const M=['إنتِ مش لازم تكوني قوية طول الوقت… ليكي تتعبي، وأنا جنبك.','اختيارك كان من أجمل قراراتي، وبختاره تاني كل يوم.','مهما حصل بينا… إحنا في نفس الفريق.','أحلامك مهمة، وهفضل أشجعك عليها لآخر مدى.','لو يوم حسيتي إنك مش كفاية… افتكري إن فيه حد شايفك كل حاجة.','ضحكتك بتفرق في يومي أكتر مما تتخيلي.','مش لازم تكوني مثالية علشان أحبك… أنا بحبك زي ما إنتِ.','لو زعلتي مني، قلبي هيفضل يدوّر على أقرب طريق للصلح.','أنا متحمس لكل يوم جاي معاكي، حتى الأيام العادية.','اهتمي بنفسك… صحتك وراحتك وفرحتك أهم عندي من أي حاجة.','مفيش مسافة تخليني أنساكي، ولا وقت يقلّل من قيمتك عندي.','وإنتِ أجمل بداية… ونفسي كل أيامنا الجاية تفضل بداية جديدة حلوة.'];
+ const s=sc('<div class="eg" id="eg"></div><div class="rd" id="rb" style="flex:none;margin-top:12px;text-align:center;font-family:Aref Ruqaa;font-size:1.3rem;max-height:14vh"></div><div class="ft" id="ft"></div>');let n=0;setHint('افتحي كل رسالة ♥');
+ M.forEach((m,i)=>{const e=document.createElement('div');e.className='em';e.innerHTML=`<div class="b"></div><div class="f"></div><div class="n">${ar(i+1)}</div>`;let seen=false;e.onclick=()=>{piano(CH[i%4][i%3]*2,.05,3);sheet('رسالة رقم '+ar(i+1),m,()=>{if(!seen){seen=true;e.classList.add('done');n++;if(n===12){setHint();const rb=$('#rb');rb.innerHTML='<p style="color:#8a1530">كل رسالة صغيرة… وراها معنى كبير.</p>';later(()=>btn($('#ft'),'الرسالة الأخيرة ▶',nextScene,1500),500)}}})};$('#eg').appendChild(e)})})},
+/* 8 */()=>{setPM('hearts');LV=.55;titleCard(8,`إلى خطيبتي، ${NAME}`,'الرسالة الأخيرة.',()=>{
+ const s=sc('<div class="paper" id="pp" style="flex:1;min-height:0;width:100%;max-width:410px;display:flex;flex-direction:column;margin-bottom:6px"><div class="rd" id="rb" style="flex:1"></div></div><div class="ft" id="ft"></div>');
+ const P=[[`حبيبتي ${NAME}…`,'hw'],'النهارده عدى شهر على خطوبتنا، وشهر على بداية حكاية جديدة نفسي تكون من أجمل الحكايات اللي نعيشها.','عايز أقولك إن أنا مبسوط إنك بقيتي نصيبي في المرحلة دي من حياتي، ومبسوط إننا خدنا الخطوة دي سوا.','يمكن شهر واحد مش وقت كبير، ويمكن لسه قدامنا حاجات كتير نتعلمها عن بعض، بس أنا عندي رغبة حقيقية إني أعرفك أكتر كل يوم، وأفهمك أكتر، وأتعلم إيه اللي بيفرحك وإيه اللي بيزعلك، وإزاي أكون شريك كويس ليكي.','أنا مش عايزك تكوني مجرد إنسانة بحبها، أنا عايز أكون إنسان تقدري تحكي له، وتضحكي معاه، وتختلفي معاه وإنتِ مطمنة إن بينكم احترام وحب.','عايز أفضل أشوفك بتكبري وتنجحي وتحققي أحلامك، وأفضل الشخص اللي يفرح من قلبه لما يشوفك مبسوطة.','ولو الأيام جابتلنا تعب، أتمنى نفتكر النهارده، ونفتكر إننا اخترنا نبدأ مع بعض، وإن اللي بينا يستاهل نحافظ عليه.','كل شهر وإنتِ حبيبتي، وكل شهر وإنتِ أقرب لقلبي، وكل شهر وإحنا بنتعلم نحب بعض بشكل أحلى.',['لسه دي أول صفحة يا '+NAME+'… وأنا نفسي أكتب معاكي كتاب عمر كامل.','hw'],['بحبك يا أجمل بداية، ويا رب أكون ليكي زي ما بتمنى دايمًا تكوني ليا.','hw']];
+ let k=0;const orig=reader;reader($('#rb'),P,()=>{LV=.95;chime();setTimeout(()=>{const rb=$('#rb');rb.insertAdjacentHTML('beforeend','<div class="sig rg" id="sg">أحمد</div><div style="text-align:center;font-size:.95rem;color:#7a4a52;margin-top:4px">١٣ نوفمبر — ١٣ ديسمبر · أول شهر</div>');rb.scrollTo({top:rb.scrollHeight,behavior:'smooth'});setTimeout(()=>$('#sg').style.opacity=1,100);later(()=>btn($('#ft'),'↺ اقرئيها من الأول',()=>location.reload(),0),3500)},800)});
+ later(()=>{LV=.7},15000)})}
+];
+</script>
+</body>
+</html>
